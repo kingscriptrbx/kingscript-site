@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>KingScript – Tasks</title>
+<style>
+  :root{
+    --bg:#000; --panel:#101010; --text:#fff; --muted:#b7b7b7;
+    --brand:#1db954; --brand-dark:#169446; --accent:#ff5722;
+    --border:#222; --good:#16c784; --bad:#ff4d4d;
+  }
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+  header{padding:12px 8px;text-align:center}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 12px}
+  .row{display:flex;gap:20px;align-items:flex-start}
+  .main{flex:1;min-width:280px}
+  .sidebar{width:160px;flex:0 0 160px;position:sticky;top:80px;align-self:flex-start}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px}
+  h1{font-size:26px;margin:10px 0 8px;text-align:center}
+  .sub{color:var(--muted);text-align:center;margin-bottom:16px}
+
+  /* Task list */
+  .tasks{display:grid;gap:14px;margin-top:8px}
+  .task{background:#0c0c0c;border:1px solid var(--border);border-radius:10px;padding:14px}
+  .t-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .t-title{font-weight:700}
+  .t-status{font-size:12px;color:var(--muted)}
+  .t-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-ghost{background:#151515;color:#e3e3e3;border:1px solid var(--border)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .badge{padding:4px 8px;border-radius:999px;font-size:12px}
+  .ok{background:rgba(22,199,132,.15);color:var(--good);border:1px solid rgba(22,199,132,.25)}
+  .wait{background:rgba(255,215,0,.12);color:#ffd700;border:1px solid rgba(255,215,0,.25)}
+  .not{background:rgba(255,77,77,.12);color:var(--bad);border:1px solid rgba(255,77,77,.25)}
+
+  /* Unlock box */
+  .unlock{margin-top:16px;text-align:center}
+  #unlockBtn{background:var(--accent);color:#fff;font-size:18px;padding:14px 22px;border-radius:10px;border:0;cursor:not-allowed;opacity:.6}
+  #unlockBtn.enabled{cursor:pointer;opacity:1}
+  #unlockNote{color:var(--muted);font-size:13px;margin-top:8px}
+
+  /* Banners */
+  .top-banner{display:flex;justify-content:center}
+  .top-banner > div{max-width:728px}
+  .side-slot{width:160px;height:600px}
+
+  /* Responsive */
+  @media (max-width:1000px){
+    .row{flex-direction:column}
+    .sidebar{position:static;width:100%;display:flex;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOP 728x90 BANNER -->
+  <header>
+    <div class="wrap top-banner">
+      <div>
+        <script type="text/javascript">
+          atOptions = {'key':'6f29d9442ad50b64e6049de3dd0a6541','format':'iframe','height':90,'width':728,'params':{}};
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/6f29d9442ad50b64e6049de3dd0a6541/invoke.js"></script>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="row">
+      <section class="main">
+        <div class="panel">
+          <h1>Complete Tasks to Unlock 🚀</h1>
+          <div class="sub">Finish all tasks below to get the script link.</div>
+
+          <div id="taskList" class="tasks">
+            <!-- Task 1 -->
+            <div class="task" data-id="ad1">
+              <div class="t-head">
+                <div class="t-title">Task 1 — Click Ad #1</div>
+                <div class="t-status"><span class="badge not">Not started</span></div>
+              </div>
+              <div class="t-actions">
+                <button class="btn btn-primary open" data-url="https://www.revenuecpmgate.com/dhuze4qp?key=98fc6466023c6b88d9e4d882af610b2f">Open Ad</button>
+                <button class="btn btn-ghost done" disabled>Mark Done</button>
+              </div>
+            </div>
+
+            <!-- Task 2 -->
+            <div class="task" data-id="ad2">
+              <div class="t-head">
+                <div class="t-title">Task 2 — Click Ad #2</div>
+                <div class="t-status"><span class="badge not">Not started</span></div>
+              </div>
+              <div class="t-actions">
+                <button class="btn btn-primary open" data-url="https://www.revenuecpmgate.com/dhuze4qp?key=98fc6466023c6b88d9e4d882af610b2f">Open Ad</button>
+                <button class="btn btn-ghost done" disabled>Mark Done</button>
+              </div>
+            </div>
+
+            <!-- Task 3 -->
+            <div class="task" data-id="ad3">
+              <div class="t-head">
+                <div class="t-title">Task 3 — Click Ad #3</div>
+                <div class="t-status"><span class="badge not">Not started</span></div>
+              </div>
+              <div class="t-actions">
+                <button class="btn btn-primary open" data-url="https://www.revenuecpmgate.com/dhuze4qp?key=98fc6466023c6b88d9e4d882af610b2f">Open Ad</button>
+                <button class="btn btn-ghost done" disabled>Mark Done</button>
+              </div>
+            </div>
+
+            <!-- Task 4 -->
+            <div class="task" data-id="ad4">
+              <div class="t-head">
+                <div class="t-title">Task 4 — Click Ad #4</div>
+                <div class="t-status"><span class="badge not">Not started</span></div>
+              </div>
+              <div class="t-actions">
+                <button class="btn btn-primary open" data-url="https://www.revenuecpmgate.com/dhuze4qp?key=98fc6466023c6b88d9e4d882af610b2f">Open Ad</button>
+                <button class="btn btn-ghost done" disabled>Mark Done</button>
+              </div>
+            </div>
+
+            <!-- Task 5: YouTube -->
+            <div class="task" data-id="yt">
+              <div class="t-head">
+                <div class="t-title">Task 5 — Subscribe to the YouTube channel</div>
+                <div class="t-status"><span class="badge not">Not started</span></div>
+              </div>
+              <div class="t-actions">
+                <a class="btn btn-primary open" href="https://www.youtube.com/@KingScriptR" target="_blank" rel="noopener">Open Channel</a>
+                <button class="btn btn-ghost done" disabled>Mark Done</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="unlock">
+            <button id="unlockBtn" disabled>🔓 Unlock Script</button>
+            <div id="unlockNote">Complete all 5 tasks to enable the button.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT 160x600 BANNER -->
+      <aside class="sidebar">
+        <div class="panel side-slot">
+          <script type="text/javascript">
+            atOptions = {'key':'6a7a5f03caff9fcb9b85bb705f273137','format':'iframe','height':600,'width':160,'params':{}};
+          </script>
+          <script type="text/javascript" src="//www.highperformanceformat.com/6a7a5f03caff9fcb9b85bb705f273137/invoke.js"></script>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- POPUNDER (triggers on first click) -->
+  <script type='text/javascript' src='//pl27532985.revenuecpmgate.com/4f/c0/60/4fc060e7e33e003f9bebb61bc97e6a67.js'></script>
+
+<script>
+  // ---- Task logic ----
+  const REQUIRED_SECONDS = 5; // wait time after opening link
+  const taskEls = Array.from(document.querySelectorAll('.task'));
+  const unlockBtn = document.getElementById('unlockBtn');
+  const linkvertiseURL = "https://linkvertise.com/1389820/Dv0ovTZsvHv8?o=sharing";
+
+  // Internal state
+  const state = {};
+  taskEls.forEach(t => state[t.dataset.id] = {started:false, ready:false, done:false, timer:null});
+
+  function setStatus(el, type, text){
+    const badge = el.querySelector('.t-status .badge');
+    badge.className = 'badge ' + type;
+    badge.textContent = text;
+  }
+
+  function checkAllDone(){
+    const allDone = Object.values(state).every(s => s.done);
+    if(allDone){
+      unlockBtn.disabled = false;
+      unlockBtn.classList.add('enabled');
+      document.getElementById('unlockNote').textContent = "All tasks completed. Click to unlock.";
+    }
+  }
+
+  // Handle "Open" clicks (buttons or links with .open)
+  document.querySelectorAll('.task .open').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const task = btn.closest('.task');
+      const id = task.dataset.id;
+      const s = state[id];
+
+      // If this is a <button>, open URL from data-url
+      if(btn.tagName === 'BUTTON'){
+        const url = btn.getAttribute('data-url');
+        window.open(url, '_blank', 'noopener');
+      } else {
+        // <a> already has target=_blank
+      }
+
+      if(!s.started){
+        s.started = true;
+        setStatus(task, 'wait', `Wait ${REQUIRED_SECONDS}s…`);
+        const doneBtn = task.querySelector('.done');
+        doneBtn.disabled = true;
+
+        // Start countdown then enable "Done"
+        let left = REQUIRED_SECONDS;
+        const originalText = doneBtn.textContent;
+        s.timer = setInterval(() => {
+          left--;
+          if(left > 0){
+            doneBtn.textContent = `Mark Done (${left}s)`;
+          } else {
+            clearInterval(s.timer);
+            s.ready = true;
+            doneBtn.disabled = false;
+            doneBtn.textContent = originalText;
+            setStatus(task, 'wait', 'Ready to confirm');
+          }
+        }, 1000);
+      }
+    });
+  });
+
+  // Handle "Done" clicks
+  document.querySelectorAll('.task .done').forEach(doneBtn => {
+    doneBtn.addEventListener('click', () => {
+      const task = doneBtn.closest('.task');
+      const id = task.dataset.id;
+      const s = state[id];
+      if(!s.ready) return; // still counting
+      s.done = true;
+      doneBtn.disabled = true;
+      task.querySelector('.open').disabled = true;
+      setStatus(task, 'ok', 'Completed');
+      checkAllDone();
+    });
+  });
+
+  // Unlock
+  unlockBtn.addEventListener('click', () => {
+    if(unlockBtn.disabled) return;
+    window.location.href = linkvertiseURL;
+  });
+</script>
+</body>
+</html>
