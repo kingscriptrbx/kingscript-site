@@ -203,7 +203,7 @@
 
       if(!s.started){
         s.started = true;
-        setStatus(task, 'wait', `Wait ${REQUIRED_SECONDS}s…`);
+        setStatus(task, 'wait', Wait ${REQUIRED_SECONDS}s…);
         const doneBtn = task.querySelector('.done');
         doneBtn.disabled = true;
 
@@ -213,7 +213,7 @@
         s.timer = setInterval(() => {
           left--;
           if(left > 0){
-            doneBtn.textContent = `Mark Done (${left}s)`;
+            doneBtn.textContent = Mark Done (${left}s);
           } else {
             clearInterval(s.timer);
             s.ready = true;
@@ -249,3 +249,4 @@
 </script>
 </body>
 </html>
+ChatGPT
